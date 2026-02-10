@@ -72,9 +72,10 @@ func _physics_process(delta):
 		if(itemCounts.harpyCount > 0):
 			if(numTimesJump == 0):
 				print("I am called to stop infinite jump")
+				numTimesJump -= 1
 				velocity.y = 5.0
-			elif(numTimesJump > 1):
-				velocity.y += 8.5
+			elif(numTimesJump >= 1):
+				velocity.y += 1
 				numTimesJump -= 1 # i am midair
 				print("Number of jumps is: ", numTimesJump)
 		

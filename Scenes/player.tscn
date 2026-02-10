@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://dexo37vqifhhy"]
+[gd_scene format=3 uid="uid://dexo37vqifhhy"]
 
 [ext_resource type="PackedScene" uid="uid://chjrhhjvxun3r" path="res://player/simple_gun/gun_model.glb" id="1_4flbx"]
 [ext_resource type="Script" uid="uid://deh8bqfdw0c8o" path="res://Scripts/player.gd" id="1_onrkg"]
@@ -8,25 +8,25 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6t5aa"]
 
-[node name="Player" type="CharacterBody3D"]
+[node name="Player" type="CharacterBody3D" unique_id=1097074301]
 script = ExtResource("1_onrkg")
 
-[node name="Camera3D" type="Camera3D" parent="."]
+[node name="Camera3D" type="Camera3D" parent="." unique_id=2095369740]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4325708, 0)
 
-[node name="gun_model" parent="Camera3D" instance=ExtResource("1_4flbx")]
+[node name="gun_model" parent="Camera3D" unique_id=932895210 instance=ExtResource("1_4flbx")]
 transform = Transform3D(-0.54999995, 0, 4.8082526e-08, 0, 0.55, 0, -4.8082523e-08, 0, -0.55, 0.55821973, -0.18105304, -0.58456606)
 
-[node name="Marker3D" type="Marker3D" parent="Camera3D"]
+[node name="Marker3D" type="Marker3D" parent="Camera3D" unique_id=1813437865]
 unique_name_in_owner = true
 transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0.559189, -0.1504811, -0.9297664)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=472661521]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_onrkg")
 
-[node name="Reticle" type="TextureRect" parent="."]
+[node name="Reticle" type="TextureRect" parent="." unique_id=364644885]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -41,24 +41,24 @@ grow_vertical = 2
 texture = ExtResource("4_fkybt")
 expand_mode = 1
 
-[node name="GunCooldown" type="Timer" parent="."]
+[node name="GunCooldown" type="Timer" parent="." unique_id=615781320]
 unique_name_in_owner = true
 wait_time = 0.2
 one_shot = true
 
-[node name="Area3D" type="Area3D" parent="."]
+[node name="Area3D" type="Area3D" parent="." unique_id=364569492]
 transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0, 1, 0)
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="Area3D"]
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Area3D" unique_id=934858592]
 shape = SubResource("CapsuleShape3D_6t5aa")
 debug_color = Color(0.956317, 0.12112092, 0.43777147, 0.41960785)
 
-[node name="ProgressBar" type="ProgressBar" parent="."]
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1049752335]
 unique_name_in_owner = true
 offset_right = 320.0
 offset_bottom = 64.0
 
-[node name="DamageTimer" type="Timer" parent="."]
+[node name="DamageTimer" type="Timer" parent="." unique_id=708903808]
 unique_name_in_owner = true
 
 [connection signal="body_entered" from="Area3D" to="." method="on_collision"]

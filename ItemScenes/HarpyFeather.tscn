@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://d0cs4kjgbd41k"]
+[gd_scene format=3 uid="uid://d0cs4kjgbd41k"]
 
 [ext_resource type="Script" uid="uid://c7081va60lkih" path="res://harpy_feather.gd" id="1_sa231"]
 
@@ -70,7 +70,7 @@ _data = {
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_03tw8"]
 
-[node name="HarpyFeather" type="RigidBody3D"]
+[node name="HarpyFeather" type="RigidBody3D" unique_id=1578440617]
 axis_lock_linear_x = true
 axis_lock_linear_y = true
 axis_lock_linear_z = true
@@ -79,26 +79,24 @@ axis_lock_angular_y = true
 axis_lock_angular_z = true
 script = ExtResource("1_sa231")
 
-[node name="Hitbox" type="CollisionShape3D" parent="."]
+[node name="Hitbox" type="CollisionShape3D" parent="." unique_id=590889265]
 transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 0, 0, 0)
 shape = SubResource("BoxShape3D_wdswn")
 
-[node name="Node3D" type="Node3D" parent="."]
+[node name="Node3D" type="Node3D" parent="." unique_id=1448547153]
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Node3D"]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Node3D" unique_id=592123907]
 root_node = NodePath("../..")
-libraries = {
-&"": SubResource("AnimationLibrary_0dqhn")
-}
-autoplay = "Idle"
+libraries/ = SubResource("AnimationLibrary_0dqhn")
+autoplay = &"Idle"
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D" unique_id=497600149]
 mesh = SubResource("BoxMesh_sa231")
 skeleton = NodePath("../..")
 
-[node name="Area3D" type="Area3D" parent="."]
+[node name="Area3D" type="Area3D" parent="." unique_id=479896412]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1667116993]
 transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 0, 0, 0)
 shape = SubResource("BoxShape3D_03tw8")
 debug_color = Color(0.89277786, 0.1407663, 0.3248488, 0.41960785)
